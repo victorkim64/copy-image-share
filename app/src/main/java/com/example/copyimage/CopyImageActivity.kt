@@ -24,9 +24,7 @@ class CopyImageActivity : Activity() {
 
             if (imageUri != null) {
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                val clip = ClipData.newUri(contentResolver, "Copied Image", imageUri).apply {
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
+                val clip = ClipData.newUri(contentResolver, "Copied Image", imageUri)
                 clipboard.setPrimaryClip(clip)
                 Toast.makeText(this, "이미지를 클립보드에 복사했습니다", Toast.LENGTH_SHORT).show()
             } else {
